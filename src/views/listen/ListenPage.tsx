@@ -343,7 +343,7 @@ export function ListenPage() {
                   <div
                     key={i}
                     className={"flex-1 transition-colors duration-150 " + (passed ? "bg-accent" : "bg-line")}
-                    style={{ height: `${h * 100}%` }}
+                    style={{ height: `${Math.round(h * 1000) / 10}%` }}
                   />
                 );
               })}

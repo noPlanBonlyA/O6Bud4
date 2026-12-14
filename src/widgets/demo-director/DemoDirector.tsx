@@ -23,11 +23,11 @@ interface Helpers {
 const q = (s: string) => document.querySelector<HTMLElement>(`[data-demo="${s}"]`) ?? document.querySelector<HTMLElement>(s);
 
 const STEPS: Step[] = [
-  { path: "/", hint: "Главная: чёрно-красная база, крупно OG BUDA", run: async (h) => { setTheme("base"); window.scrollTo({ top: 0 }); await h.sleep(3200); } },
-  { path: "/", hint: "Клик по FREERIO 2 — весь сайт становится фиолетовым", run: async (h) => { await h.click("theme-freerio2"); await h.sleep(2800); } },
-  { path: "/", hint: "SZN — красно-чёрный, как джерси на обложке", run: async (h) => { await h.click("theme-szn"); await h.sleep(2600); } },
+  { path: "/home", hint: "Главная: чёрно-красная база, крупно OG BUDA", run: async (h) => { setTheme("base"); window.scrollTo({ top: 0 }); await h.sleep(3200); } },
+  { path: "/home", hint: "Клик по FREERIO 2 — весь сайт становится фиолетовым", run: async (h) => { await h.click("theme-freerio2"); await h.sleep(2800); } },
+  { path: "/home", hint: "SZN — красно-чёрный, как джерси на обложке", run: async (h) => { await h.click("theme-szn"); await h.sleep(2600); } },
   {
-    path: "/",
+    path: "/home",
     hint: "Входим как Бригадир: 1 620 Авторитета",
     run: async (h) => {
       if (!session.get().me) await demoLogin();
@@ -35,7 +35,7 @@ const STEPS: Step[] = [
     },
   },
   {
-    path: "/",
+    path: "/home",
     hint: "«Позови в свой город» → +50 к рангу, город подрос",
     run: async (h) => {
       await h.scrollTo("#call-city");
@@ -114,7 +114,7 @@ export function DemoDirector() {
       sessionStorage.setItem(KEY, "0");
       cancelled.current = false;
       setStep(0);
-      router.replace("/");
+      router.replace("/home");
     } else {
       const s = sessionStorage.getItem(KEY);
       if (s !== null) setStep(Number(s));

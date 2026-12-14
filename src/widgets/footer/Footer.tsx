@@ -12,6 +12,8 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
           {[
+            ["/", "Обзор"],
+            ["/home", "Главная"],
             ["/tour", "Выезды"],
             ["/listen", "Слушать"],
             ["/albums", "Альбомы"],
