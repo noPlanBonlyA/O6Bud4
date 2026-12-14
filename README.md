@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OG Buda — фан-концепт (демо)
 
-## Getting Started
+Кликабельное демо фанатского сайта OG Buda: темы по альбомам, комната прослушивания, выезды и делёжка районов, паспорт ОПГ, ранги, доска демок и кабинет для команды.
 
-First, run the development server:
+**Фан-концепт · неофициальный сайт.** Обложки и фото принадлежат артисту и лейблу. Публиковать только с паролем (см. «Деплой»).
+
+## Запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm test             # unit-тесты игровой логики (features/points)
+npm run build        # прод-сборка
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Без переменных окружения всё работает: данные хранятся в памяти процесса (сбрасываются при перезапуске).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Сценарий показа за 60 секунд с подсказками: **`/?demo=1`**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Деплой на Vercel (с работающим бэкендом)
 
-## Learn More
+1. Import Project → этот репозиторий. Framework: Next.js, настройки по умолчанию.
+2. **Storage → Create → Neon (Postgres)** и подключить к проекту. Vercel сам добавит `DATABASE_URL`. Таблицы создаются автоматически при первом запросе.
+3. Environment Variables:
+   - `AUTH_SECRET` — случайная строка (`openssl rand -base64 32`);
+   - `SITE_PASSWORD` — пароль на весь сайт (логин `buda` или свой в `SITE_USER`).
+4. Deploy. Проверка: `/api/health` должен вернуть `{"ok":true,"storage":"postgres"}`.
 
-To learn more about Next.js, take a look at the following resources:
+Basic auth закрывает все страницы, API и оптимизатор картинок. Альтернатива — Vercel Deployment Protection (Password Protection) в настройках проекта.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Что работает на бэкенде
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Route Handlers Next.js (`src/app/api/*`) + Postgres (Neon) или память:
 
-## Deploy on Vercel
+| Метод | Путь | Что делает |
+|---|---|---|
+| POST | `/api/auth/register` | регистрация (ник + пароль, bcrypt), +50 «Регистрация и паспорт» |
+| POST | `/api/auth/login`, `/api/auth/logout` | вход/выход, сессия — JWT в httpOnly-cookie |
+| POST | `/api/auth/demo` | быстрый вход: новый аккаунт-Бригадир (1 620 Авторитета) с историей |
+| GET/PATCH | `/api/me` | профиль, баланс, ранг, журнал; смена города и «альбома жизни» |
+| POST | `/api/points` | начисление (отметка за день, прослушивание, демо-скан QR и т. п.) |
+| GET/POST | `/api/cities` | «Позови в свой город» (1 город за сезон) |
+| GET/POST | `/api/comments` | комментарии на секунде трека (видны всем, опрос раз в 3 с) |
+| GET/POST | `/api/ratings` | оценки 1–10, сглаженный рейтинг, killfeed |
+| GET/POST | `/api/poll` | голосования: мерч, сетлист (3 трека), «Хочу» по городам, доска демок (от Бригадира), огоньки |
+| GET | `/api/health` | какое хранилище подключено |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Идемпотентность начислений — дважды: чистая функция `applyAction` проверяет пару `(action, sourceId)` и лимиты, а в БД стоит `UNIQUE (user_id, action, source_id)`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Как заменить на NestJS
+
+- Весь клиентский доступ к данным идёт через `src/shared/api/client.ts`. Задай `NEXT_PUBLIC_API_URL=https://api.example.com` — клиент пойдёт туда с теми же путями и форматами (`src/shared/api/types.ts` — контракт).
+- `src/features/points/model.ts` — чистые функции без зависимостей, переносятся в сервис NestJS как есть (вместе с тестами).
+- `src/shared/server/repo.ts` — интерфейс `Repo` = будущие репозитории (TypeORM/Prisma); SQL-схема там же.
+- Redis — для кэша `cityBoard`/`ratingsBoard` и pub/sub комментариев (вместо опроса раз в 3 с — SSE/WebSocket).
+- Telegram — «Пейджер» в `/artist` сейчас мок; в NestJS это бот + рассылка по сегментам (город, ранг, купил билет), вход через Telegram Login.
+
+## Структура (Feature-Sliced Design)
+
+```
+src/
+  app/            маршруты Next.js, layout, API (Route Handlers)
+  views/          слой «pages» FSD (переименован: папка src/pages в Next зарезервирована под Pages Router)
+  widgets/        шапка, панель тем, первый экран, плёнка, карта, killfeed…
+  features/       points (игровая логика + тесты), theme (смена темы)
+  entities/       session (профиль, начисления, тосты, модалка входа)
+  shared/         config (темы), mocks, api (клиент + типы), server (БД, сессии), ui, lib, assets
+```
+
+Картинки лежат в `src/shared/assets/img` и подключаются статическими импортами: так оптимизатор `next/image` работает и за паролем, а прямых путей `/img/*` нет.
+
+## Экраны
+
+- `/` — главная: первый экран с картинкой темы, «Позови в свой город», «Движ» с фото-призраком, полоса-цитата с дуотоном, плёнка с голосованием за мерч, полка альбомов.
+- `/albums` — полка: каждый альбом в цветах и шрифте своей обложки (сценарные подписи ОПГ СИТИ, буквы-вырезки FREERIO, белая доска POX VAWË, полоса-джерси SZN…).
+- `/listen` — комната прослушивания: волна из 80 столбиков, комментарии на секунде, заметки артиста (OG), оценка после 80%, killfeed, треклист со статусами и Трек 0 для клуба, итог «ты против зала» и карточка для сторис.
+- `/tour` — выезды: даты, ранний доступ, карта спроса с короной, «Хочу», сетлист, полоса «СХОДКА».
+- `/club` — паспорт ОПГ (PNG 1080×1920), QR каждые 30 с, ранги, таблица начислений, история.
+- `/demo-board` — белая доска демок: «в работе / доделать / в стол», голос от 1 500 Авторитета.
+- `/artist` — «Зачем это Буде»: таблица задач, «Что нужно от команды», кабинет (карта спроса, рейтинг, пики комментариев, пейджер).
+
+## Темы
+
+10 тем в `src/app/globals.css` через `data-theme` на `<html>`; список — `src/shared/config/themes.ts`. Выбор хранится в `localStorage` и применяется до первой отрисовки (inline-скрипт в `<head>`). Секции `/albums` и паспорт используют тот же `data-theme` локально.
+
+## Что в демо — заглушки
+
+Названия треков премьеры («Трек 01»…), даты тура, демки, заметки артиста на таймлайне (помечены «[пример заметки]») и «зрители» в комнате — моки в `src/shared/mocks`. Звука нет: прав на музыку пока нет, вместо него тишина или синтезированный тон.

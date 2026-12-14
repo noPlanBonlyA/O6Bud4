@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────── Дизайн-токены: темы по альбомам ───────── */
+:root,
+[data-theme="base"] {
+  --bg: #0a0a0a; --surface: #151515; --line: #2a2a2a; --accent: #e3262f; --on-accent: #ffffff;
+  --text: #f2efe8; --muted: #a9a59c;
+  --font-head: var(--f-unbounded); --head-shadow: none; --hero-filter: none;
+  --head-case: uppercase; --head-tracking: -0.02em;
 }
+[data-theme="opg"] {
+  --bg: #14191b; --surface: #1c2326; --line: #2f383b; --accent: #d9a273; --on-accent: #14191b;
+  --text: #ede3d6; --muted: #a3aaac;
+  --font-head: var(--f-oldstandard); --head-shadow: none; --hero-filter: none;
+  --head-case: uppercase; --head-tracking: 0.01em;
+}
+[data-theme="freerio"] {
+  --bg: #271d1f; --surface: #33272a; --line: #4a383b; --accent: #e85a9b; --on-accent: #1a0e12;
+  --text: #f1e4d6; --muted: #c9b39f;
+  --font-head: var(--f-rubikmono); --head-shadow: none; --hero-filter: none;
+  --head-case: uppercase; --head-tracking: -0.01em;
+}
+[data-theme="freerio2"] {
+  --bg: #120e18; --surface: #1c1824; --line: #2f2840; --accent: #a46beb; --on-accent: #120e18;
+  --text: #ede6f7; --muted: #ada0c2;
+  --font-head: var(--f-rubikmono); --head-shadow: none; --hero-filter: none;
+  --head-case: uppercase; --head-tracking: -0.01em;
+}
+[data-theme="freerio3"] {
+  --bg: #111111; --surface: #1a1919; --line: #383635; --accent: #d8d4d2; --on-accent: #111111;
+  --text: #ededed; --muted: #a09c9a;
+  --font-head: var(--f-rubikmono); --head-shadow: none; --hero-filter: grayscale(1) contrast(1.05);
+  --head-case: uppercase; --head-tracking: -0.01em;
+}
+[data-theme="sexy"] {
+  --bg: #150221; --surface: #1f0a30; --line: #3a1b5a; --accent: #ff3b55; --on-accent: #150221;
+  --text: #efe3f7; --muted: #cbaddb;
+  --font-head: var(--f-marck); --head-shadow: none; --hero-filter: none;
+  --head-case: none; --head-tracking: 0;
+}
+[data-theme="pox"] {
+  --bg: #0e0c0d; --surface: #1a1216; --line: #3a2230; --accent: #ff5c93; --on-accent: #1a0e12;
+  --text: #f6dce7; --muted: #dca4bc;
+  --font-head: var(--f-unbounded);
+  --head-shadow: 0 0 6px color-mix(in srgb, var(--accent) 90%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 60%, transparent);
+  --hero-filter: none; --head-case: uppercase; --head-tracking: -0.02em;
+}
+[data-theme="szn"] {
+  --bg: #000000; --surface: #0f0f0f; --line: #2d171e; --accent: #e3262f; --on-accent: #ffffff;
+  --text: #f2f2f2; --muted: #a3a3a3;
+  --font-head: var(--f-russo); --head-shadow: none; --hero-filter: none;
+  --head-case: uppercase; --head-tracking: 0;
+}
+[data-theme="skuchau"] {
+  --bg: #050608; --surface: #111214; --line: #2a2a2a; --accent: #f2f2f2; --on-accent: #050608;
+  --text: #f2f2f2; --muted: #9a9a9a;
+  --font-head: var(--f-ptserif); --head-shadow: none; --hero-filter: grayscale(1);
+  --head-case: none; --head-tracking: -0.01em;
+}
+[data-theme="sladkih"] {
+  --bg: #15131b; --surface: #211c29; --line: #3a3242; --accent: #ff6fb5; --on-accent: #15131b;
+  --text: #e8dee4; --muted: #b09cad;
+  --font-head: var(--f-unbounded); --head-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  --hero-filter: none; --head-case: uppercase; --head-tracking: -0.02em;
+}
+
+/* Сигнальный красный — постоянный, не зависит от темы (стикеры, заметки артиста) */
+:root { --signal: #e3262f; --paper: #f4f1ea; --ink: #141414; }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-signal: var(--signal);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --font-sans: var(--f-inter), system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, monospace;
+  --font-head: var(--font-head);
+  --font-hand: var(--f-marck), cursive;
+  --font-unb: var(--f-unbounded);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { background: var(--bg); color: var(--text); color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Плавная смена темы ~400 мс: класс вешается на <html> на время переключения */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease,
+    fill 0.4s ease, stroke 0.4s ease, text-shadow 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+.font-head {
+  font-family: var(--font-head);
+  text-shadow: var(--head-shadow);
+  text-transform: var(--head-case);
+  letter-spacing: var(--head-tracking);
+}
+.font-unb { font-family: var(--f-unbounded); }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+/* ───────── Приёмы с фото ───────── */
+.duotone { position: relative; overflow: hidden; background: var(--accent); isolation: isolate; }
+.duotone img { filter: grayscale(1) contrast(1.15) brightness(1.05); mix-blend-mode: multiply; }
+.duotone::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 35%, var(--bg) 100%);
+}
+
+.ghost-photo {
+  position: absolute; inset: 0 0 0 auto; width: min(62%, 560px); pointer-events: none; z-index: 0;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(to left, #000 25%, transparent 95%);
+  mask-image: linear-gradient(to left, #000 25%, transparent 95%);
+}
+.ghost-photo img { filter: grayscale(1) contrast(1.1); }
+
+.sticker-lex {
+  background: #000; color: #fff; border: 2px solid #fff; transform: rotate(4deg);
+  font-family: var(--f-unbounded); letter-spacing: 0.08em;
+}
+
+/* Плёнка */
+.film { background: #0d0c0b; }
+.film-perf {
+  height: 18px; opacity: 0.85;
+  background-image: repeating-linear-gradient(90deg, transparent 0 8px, #d9d2c2 8px 22px, transparent 22px 34px);
+  background-size: auto 9px; background-repeat: repeat-x; background-position: 0 50%;
+}
+
+/* Белая доска */
+.whiteboard {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.9), transparent 60%),
+    linear-gradient(160deg, #f7f6f2 0%, #e9e8e3 100%);
+  color: #1b1b1b;
+  box-shadow: inset 0 0 0 10px #c9c7c0, inset 0 0 0 12px #a9a69d, 0 30px 60px -30px rgba(0,0,0,.6);
+}
+.marker { font-family: var(--f-marck), cursive; }
+
+/* Полоса SZN как на джерси */
+.jersey {
+  background: repeating-linear-gradient(90deg, #e3262f 0 34px, #000 34px 62px);
+}
+
+@keyframes hero-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Скрыть полосу прокрутки у лент */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Сетка точек для карты */
+.dotgrid {
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 35%, transparent) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+.grain::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
