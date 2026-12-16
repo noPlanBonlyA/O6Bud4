@@ -3,7 +3,8 @@ import Image from "@/shared/ui/Pic";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/shared/api/client";
 import type { CityDTO } from "@/shared/api/types";
-import { CITIES, SETLIST_POOL, TOUR } from "@/shared/mocks/tour";
+import { CITIES, SETLIST_POOL, TOUR, TOUR_SAMPLE, type TourDate } from "@/shared/mocks/tour";
+import { DEMO_DATA } from "@/shared/config/site";
 import { applyResult, guarded, session } from "@/entities/session/model";
 import { RussiaMap } from "@/widgets/russia-map/RussiaMap";
 import { CallCity } from "@/widgets/call-city/CallCity";
@@ -57,7 +58,8 @@ export function TourPage() {
     if (r) setSetlist(r.poll);
   }
 
-  async function ticket(id: string, early: boolean) {
+  async function ticket(id: string, early: boolean, url?: string) {
+    if (url) window.open(url, "_blank", "noopener");
     if (early && me && me.authority < 300) {
       toast({ title: "Ранний доступ — с ранга Пехота", sub: "Нужно 300 Авторитета", tone: "plain" });
       return;
@@ -69,23 +71,7 @@ export function TourPage() {
     }
   }
 
-  const top5 = board.slice(0, 5);
-  const setTotal = Object.values(setlist.counts).reduce((a, b) => a + b, 0) || 1;
-
-  return (
-    <>
-      <section className="relative h-[60vh] min-h-[380px] overflow-hidden">
-        <Image src="/img/buda6.jpg" alt="OG Buda на сцене" fill priority sizes="100vw" className="object-cover object-[50%_25%]" style={{ filter: "var(--hero-filter)" }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--bg),transparent_70%)]" />
-        <Container className="relative flex h-full flex-col justify-end pb-10">
-          <Kicker>Тур · сезон 26/27 · даты-примеры</Kicker>
-          <h1 className="font-head mt-3 text-[clamp(56px,13vw,180px)] leading-[0.82]">Выезды</h1>
-        </Container>
-      </section>
-
-      <Container className="mt-12">
-        <ul className="divide-y divide-line border-y border-line">
-          {TOUR.map((d) => (
+  const row = (d: TourDate) => (
             <li key={d.id} className="grid gap-3 py-5 sm:grid-cols-[9rem_1fr_auto] sm:items-center">
               <div className="font-mono text-[14px] tabular-nums text-accent">{d.date}</div>
               <div>
@@ -98,19 +84,58 @@ export function TourPage() {
                 ) : (
                   <>
                     {d.status === "early" && (
-                      <Button variant="line" onClick={() => ticket(d.id, true)}>
+                      <Button variant="line" onClick={() => ticket(d.id, true, d.ticketUrl)}>
                         <IconLock width={16} height={16} /> Ранний доступ
                       </Button>
                     )}
-                    <Button onClick={() => ticket(d.id, false)}>
+                    <Button onClick={() => ticket(d.id, false, d.ticketUrl)}>
                       <IconTicket width={18} height={18} /> Билеты · +150
                     </Button>
                   </>
                 )}
               </div>
-            </li>
-          ))}
-        </ul>
+            </li>);
+
+  const top5 = board.slice(0, 5);
+  const setTotal = Object.values(setlist.counts).reduce((a, b) => a + b, 0) || 1;
+
+  return (
+    <>
+      <section className="relative h-[60vh] min-h-[380px] overflow-hidden">
+        <Image src="/img/buda6.jpg" alt="OG Buda на сцене" fill priority sizes="100vw" className="object-cover object-[50%_25%]" style={{ filter: "var(--hero-filter)" }} />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--bg),transparent_70%)]" />
+        <Container className="relative flex h-full flex-col justify-end pb-10">
+          <Kicker>OG Buda Tour · сезон 26/27</Kicker>
+          <h1 className="font-head mt-3 text-[clamp(56px,13vw,180px)] leading-[0.82]">Выезды</h1>
+        </Container>
+      </section>
+
+      <Container className="mt-12">
+        {TOUR.length > 0 ? (
+          <DateList dates={TOUR} row={row} />
+        ) : (
+          <div className="border border-line bg-surface p-6 sm:p-10">
+            <Kicker>Новые даты</Kicker>
+            <p className="font-head mt-3 text-[clamp(32px,6vw,72px)] leading-[0.95]">Скоро объявим новые даты!</p>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+              Позови Буду в свой город — города-лидеры попадут в тур первыми. Паспорт ОПГ даёт ранний доступ к билетам, как только откроется продажа.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#call-city" className="inline-flex min-h-11 items-center bg-accent px-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-on-accent hover:opacity-90">
+                Позвать в свой город
+              </a>
+              <a href="mailto:booking@rndmcrew.com" className="inline-flex min-h-11 items-center border border-line px-5 text-[12px] font-semibold uppercase tracking-[0.12em] hover:border-accent">
+                Организаторам: booking
+              </a>
+            </div>
+          </div>
+        )}
+        {TOUR.length === 0 && DEMO_DATA && (
+          <div className="mt-12">
+            <Kicker>Пример · так будут выглядеть даты, когда тур объявят</Kicker>
+            <DateList dates={TOUR_SAMPLE} row={row} className="mt-4 opacity-80" />
+          </div>
+        )}
       </Container>
 
       <Container className="mt-24">
@@ -175,4 +200,8 @@ export function TourPage() {
       </div>
     </>
   );
+}
+
+function DateList({ dates, row, className = "" }: { dates: TourDate[]; row: (d: TourDate) => React.ReactNode; className?: string }) {
+  return <ul className={"divide-y divide-line border-y border-line " + className}>{dates.map(row)}</ul>;
 }

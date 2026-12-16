@@ -1,7 +1,5 @@
-import type { Metadata } from "next";
-import { IntroPage } from "@/views/intro/IntroPage";
+import { HomePage } from "@/views/home/HomePage";
 
-export const metadata: Metadata = { title: "OG Buda · обзор сайта за минуту" };
 export default function Page() {
-  return <IntroPage />;
+  return <HomePage />;
 }

@@ -31,8 +31,9 @@ const marck = Marck_Script({ subsets: ["latin", "cyrillic"], weight: "400", vari
 const ptSerif = PT_Serif({ subsets: ["latin", "cyrillic"], weight: ["400", "700"], variable: "--f-ptserif", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "OG Buda · База своих",
-  description: "Фан-концепт · неофициальный сайт. Выезды, премьеры, альбомы и движ для Родных.",
+  title: { default: "OG Buda — официальный сайт", template: "%s · OG Buda" },
+  description: "Тур, премьеры, альбомы и движ для Родных. Позови Буду в свой город, слушай релизы первым, копи Авторитет.",
+  // пока идёт закрытый показ — не индексировать; при запуске снять
   robots: { index: false, follow: false },
 };
 

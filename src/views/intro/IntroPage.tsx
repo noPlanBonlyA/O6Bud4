@@ -279,10 +279,10 @@ export function IntroPage() {
               и копят Авторитет за выезды. Ниже — все фишки по очереди, каждую можно потрогать.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/home?demo=1">
+              <ButtonLink href="/?demo=1">
                 <IconPlay width={18} height={18} /> Демо за 60 секунд
               </ButtonLink>
-              <ButtonLink href="/home" variant="line">Открыть сайт</ButtonLink>
+              <ButtonLink href="/" variant="line">Открыть сайт</ButtonLink>
             </div>
           </div>
           <div className="relative">
@@ -409,7 +409,7 @@ export function IntroPage() {
           title="Какой кадр на мерч"
           what="Контактный лист с плёнкой: фанаты голосуют за кадр, лидер обведён красным маркером и уходит в печать."
           gain="Мерч, который уже продан на этапе выбора: люди покупают то, за что голосовали."
-          href="/home"
+          href="/"
           cta="Плёнка на главной"
         >
           <MiniFilm />
@@ -437,10 +437,10 @@ export function IntroPage() {
             <blockquote className="font-head max-w-3xl text-[clamp(30px,5.5vw,72px)] leading-[0.95]">«Всё ещё в пути, но стал честнее»</blockquote>
             <div className="mt-3 font-mono text-[12px] uppercase tracking-[0.22em] text-muted">— OG Buda, 2025</div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/home?demo=1">
+              <ButtonLink href="/?demo=1">
                 <IconPlay width={18} height={18} /> Демо за 60 секунд
               </ButtonLink>
-              <ButtonLink href="/home" variant="line">Открыть сайт</ButtonLink>
+              <ButtonLink href="/" variant="line">Открыть сайт</ButtonLink>
             </div>
           </Container>
         </div>

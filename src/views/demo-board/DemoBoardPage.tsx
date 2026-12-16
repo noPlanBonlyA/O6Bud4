@@ -1,4 +1,5 @@
 "use client";
+import { DEMO_DATA } from "@/shared/config/site";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/shared/api/client";
 import { DEMO_COLUMNS, DEMOS } from "@/shared/mocks/demos";
@@ -89,7 +90,7 @@ export function DemoBoardPage() {
                         <div className="h-full bg-[#1b1b1b]" style={{ width: on ? `${(pos / CLIP) * 100}%` : 0 }} />
                       </div>
                       <div className="mt-3 flex items-center justify-between">
-                        <span className="font-mono text-[11px]">{d.bpm} BPM · {fmt(poll.counts[d.id] ?? d.seedVotes)} голосов</span>
+                        <span className="font-mono text-[11px]">{d.bpm} BPM · {fmt(poll.counts[d.id] ?? (DEMO_DATA ? d.seedVotes : 0))} голосов</span>
                         {allowed ? (
                           <button
                             onClick={() => vote(d.id)}

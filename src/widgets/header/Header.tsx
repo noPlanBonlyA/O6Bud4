@@ -11,13 +11,13 @@ const NAV = [
   { href: "/tour", label: "Выезды" },
   { href: "/listen", label: "Слушать" },
   { href: "/albums", label: "Альбомы" },
-  { href: "/home#dvizh", label: "Движ" },
+  { href: "/#dvizh", label: "Движ" },
   { href: SHOP_URL, label: "Магазин", external: true },
   { href: "#contacts", label: "Контакты", external: true },
 ] as { href: string; label: string; external?: boolean }[];
 
 const MORE = [
-  { href: "/", label: "Обзор сайта за минуту" },
+  { href: "/pitch", label: "Обзор сайта за минуту" },
   { href: "/club", label: "Паспорт и ранги" },
   { href: "/demo-board", label: "Доска демок" },
   { href: "/artist", label: "Зачем это Буде" },
@@ -39,7 +39,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-4 px-4 sm:px-6 lg:px-10">
-        <Link href="/home" className="font-unb text-[17px] font-black uppercase leading-none tracking-tight" aria-label="OG Buda — главная">
+        <Link href="/" className="font-unb text-[17px] font-black uppercase leading-none tracking-tight" aria-label="OG Buda — главная">
           OG<span className="text-accent">BUDA</span>
         </Link>
         <nav className="ml-4 hidden items-center gap-0.5 lg:flex">

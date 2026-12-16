@@ -9,7 +9,10 @@ import {
   type LedgerEntry,
 } from "@/features/points/model";
 import { SEED_COMMENTS, SEED_RATINGS, TRACKS } from "@/shared/mocks/listen";
-import { CITIES, SEED_CITY_VOTES } from "@/shared/mocks/tour";
+import { CITIES, SEED_CITY_VOTES as CITY_SEED } from "@/shared/mocks/tour";
+import { DEMO_DATA } from "@/shared/config/site";
+
+const SEED_CITY_VOTES: Record<string, number> = DEMO_DATA ? CITY_SEED : {};
 import { DEMOS, MERCH_FRAMES } from "@/shared/mocks/demos";
 import { repo, type UserRow } from "./repo";
 import type { MeSnapshot, CommentDTO, RatingsDTO } from "@/shared/api/types";
@@ -121,7 +124,7 @@ export async function cityBoard() {
 
 export async function commentsFor(trackId: string): Promise<CommentDTO[]> {
   const fires = await repo().pollCounts(`fire`);
-  const seeded: CommentDTO[] = SEED_COMMENTS.map((c, i) => ({ ...c, id: `s${i}`, fires: c.fires ?? 0 }))
+  const seeded: CommentDTO[] = (DEMO_DATA ? SEED_COMMENTS : []).map((c, i) => ({ ...c, id: `s${i}`, fires: c.fires ?? 0 }))
     .filter((c) => c.trackId === trackId)
     .map((c) => ({
       id: c.id,
@@ -152,7 +155,7 @@ export async function ratingsBoard(): Promise<RatingsDTO> {
   const real = await repo().ratings();
   const stats: Record<string, { n: number; sum: number }> = {};
   for (const t of TRACKS) {
-    const seed = SEED_RATINGS[t.id] ?? [];
+    const seed = DEMO_DATA ? (SEED_RATINGS[t.id] ?? []) : [];
     stats[t.id] = { n: seed.length, sum: seed.reduce((a, b) => a + b, 0) };
   }
   for (const r of real) {
@@ -191,7 +194,7 @@ export type PollKey = keyof typeof POLLS;
 
 export async function pollState(poll: PollKey, user: UserRow | null) {
   const real = await repo().pollCounts(poll);
-  const seed = POLLS[poll].seed as Record<string, number>;
+  const seed = (DEMO_DATA ? POLLS[poll].seed : {}) as Record<string, number>;
   const ids = new Set([...Object.keys(seed), ...Object.keys(real)]);
   const counts = Object.fromEntries([...ids].map((id) => [id, (seed[id] ?? 0) + (real[id] ?? 0)]));
   const mine = user ? await repo().myPoll(poll, user.id) : [];

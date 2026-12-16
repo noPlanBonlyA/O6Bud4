@@ -1,4 +1,5 @@
 "use client";
+import { DEMO_DATA } from "@/shared/config/site";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { api } from "@/shared/api/client";
@@ -73,12 +74,16 @@ export function AuthModal() {
               {mode === "register" ? "Регистрация — сразу +50 к Авторитету." : "Ник и пароль, как при регистрации."}
             </p>
 
-            <Button onClick={demo} disabled={busy} className="mt-6 w-full" data-demo="demo-login">
-              Войти как Бригадир · демо
-            </Button>
-            <div className="my-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span className="h-px flex-1 bg-line" /> или <span className="h-px flex-1 bg-line" />
-            </div>
+            {DEMO_DATA && (
+              <>
+                <Button onClick={demo} disabled={busy} className="mt-6 w-full" data-demo="demo-login">
+                  Войти как Бригадир · демо
+                </Button>
+                <div className="my-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                  <span className="h-px flex-1 bg-line" /> или <span className="h-px flex-1 bg-line" />
+                </div>
+              </>
+            )}
 
             <form onSubmit={submit} className="space-y-3">
               <input className={input} placeholder="Ник" value={nick} onChange={(e) => setNick(e.target.value)} autoComplete="username" required />

@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
-import { HomePage } from "@/views/home/HomePage";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Главная · OG Buda" };
-
-export default function Page() {
-  return <HomePage />;
+/** Старый адрес главной */
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  const q = new URLSearchParams(await searchParams).toString();
+  redirect(q ? `/?${q}` : "/");
 }

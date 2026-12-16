@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { api } from "@/shared/api/client";
 import type { CommentDTO, RatingsDTO } from "@/shared/api/types";
+import { DEMO_DATA } from "@/shared/config/site";
 import { BOT_LINES, BOT_NICKS, RELEASE_TITLE, TRACKS, type Track } from "@/shared/mocks/listen";
 import { applyResult, guarded, openAuth, session } from "@/entities/session/model";
 import { Button, Container, Kicker } from "@/shared/ui/kit";
@@ -90,9 +91,9 @@ export function ListenPage() {
         trackNo: TRACKS.find((x) => x.id === k.trackId)?.no ?? "??",
       }));
       // стартовые строки от «зрителей», чтобы лента не была пустой
-      const seed = [["tyumen_72", 10, "03"], ["masha_freerio", 9, "03"], ["dima_ekb", 8, "02"], ["arsen_krd", 10, "01"]].map(
+      const seed = (DEMO_DATA ? [["tyumen_72", 10, "03"], ["masha_freerio", 9, "03"], ["dima_ekb", 8, "02"], ["arsen_krd", 10, "01"]].map(
         ([nick, score, trackNo], i) => ({ id: "seed" + i, nick: String(nick), score: Number(score), trackNo: String(trackNo) }),
-      );
+      ) : []);
       setKills([...real, ...seed].slice(0, 8));
     }).catch(() => {});
   }, []);
@@ -140,8 +141,9 @@ export function ListenPage() {
     toast({ title: "Оценка открыта", sub: "Ты дослушал до 80%", tone: "plain" });
   }, [progress, trackId, listened]);
 
-  /* моковые зрители */
+  /* моковые зрители — только в режиме показа */
   useEffect(() => {
+    if (!DEMO_DATA) return;
     let alive = true;
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {

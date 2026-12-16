@@ -48,9 +48,18 @@ export interface TourDate {
   city: string;
   venue: string;
   status: "early" | "sale" | "soldout";
+  /** Ссылка на продажу билетов (Яндекс Афиша, Ticketscloud и т.п.) */
+  ticketUrl?: string;
 }
 
-export const TOUR: TourDate[] = [
+/**
+ * Реальные даты тура. Пусто — на сайте «Скоро объявим новые даты», как сейчас на ogbuda.com.
+ * Формат: { id: "c-msk-0313", date: "13.03.2027", city: "Москва", venue: "…", status: "sale", ticketUrl: "https://…" }
+ */
+export const TOUR: TourDate[] = [];
+
+/** Даты-примеры для показа (только при NEXT_PUBLIC_DEMO_DATA≠0) */
+export const TOUR_SAMPLE: TourDate[] = [
   { id: "c-msk-0313", date: "13.03.2027", city: "Москва", venue: "ВТБ Арена · малая", status: "early" },
   { id: "c-spb-0320", date: "20.03.2027", city: "Санкт-Петербург", venue: "Sk Arena", status: "early" },
   { id: "c-ekb-0327", date: "27.03.2027", city: "Екатеринбург", venue: "Teleclub", status: "sale" },

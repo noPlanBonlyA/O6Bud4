@@ -55,14 +55,14 @@ export function Footer() {
       <div className="border-t border-line">
         <nav className="mx-auto flex max-w-[1240px] flex-wrap gap-x-5 gap-y-1 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted sm:px-6 lg:px-10">
           {[
-            ["/", "Обзор"],
-            ["/home", "Главная"],
+            ["/", "Главная"],
             ["/tour", "Выезды"],
             ["/listen", "Слушать"],
             ["/albums", "Альбомы"],
             ["/club", "Паспорт"],
             ["/demo-board", "Демки"],
             ["/artist", "Для команды"],
+            ["/pitch", "Обзор сайта"],
           ].map(([h, l]) => (
             <Link key={h} href={h} className="flex min-h-11 items-center hover:text-accent">
               {l}
@@ -73,8 +73,8 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-1 px-4 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted sm:flex-row sm:justify-between sm:px-6 lg:px-10">
-          <span>Фан-концепт · неофициальный сайт</span>
-          <span>Обложки и фото © артист и лейбл</span>
+          <span>© 2026 OG Buda · RNDM CREW</span>
+          <span>Сделано для Родных</span>
         </div>
       </div>
     </footer>

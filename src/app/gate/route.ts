@@ -11,7 +11,7 @@ function page(next: string, error = false) {
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>OG Buda · закрытое демо</title>
+<title>OG Buda · закрытый показ</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{min-height:100dvh;display:flex;flex-direction:column;background:#0b0b0b;color:#f2efe9;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -32,7 +32,7 @@ footer{padding:20px 24px;font-size:12px;color:#6f6a63;text-align:center;border-t
 <main><div class="card">
 <div class="kick">Родные</div>
 <h1>OG Buda</h1>
-<p>Закрытое демо фан-сайта. Введи пароль, который тебе прислали.</p>
+<p>Закрытый показ нового сайта. Введи пароль, который тебе прислали.</p>
 <form method="post" action="/gate">
 <input type="hidden" name="next" value="${esc(next)}">
 <label for="p">Пароль</label>
@@ -41,7 +41,7 @@ ${error ? '<div class="err">Пароль не подошёл, попробуй �
 <button type="submit">Войти</button>
 </form>
 </div></main>
-<footer>Фан-концепт · неофициальный сайт</footer>
+<footer>Концепт сайта · закрытый показ · фото и обложки © артист и лейбл</footer>
 </body></html>`;
   return new NextResponse(html, {
     status: error ? 401 : 200,
