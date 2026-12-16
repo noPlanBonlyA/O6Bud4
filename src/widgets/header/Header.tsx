@@ -5,13 +5,16 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useSpring, useTransform } from "framer-motion";
 import { openAuth, session } from "@/entities/session/model";
 import { IconClose, IconMenu } from "@/shared/ui/icons";
+import { SHOP_URL } from "@/shared/config/links";
 
 const NAV = [
   { href: "/tour", label: "Выезды" },
   { href: "/listen", label: "Слушать" },
   { href: "/albums", label: "Альбомы" },
   { href: "/home#dvizh", label: "Движ" },
-];
+  { href: SHOP_URL, label: "Магазин", external: true },
+  { href: "#contacts", label: "Контакты", external: true },
+] as { href: string; label: string; external?: boolean }[];
 
 const MORE = [
   { href: "/", label: "Обзор сайта за минуту" },
@@ -39,19 +42,21 @@ export function Header() {
         <Link href="/home" className="font-unb text-[17px] font-black uppercase leading-none tracking-tight" aria-label="OG Buda — главная">
           OG<span className="text-accent">BUDA</span>
         </Link>
-        <nav className="ml-6 hidden items-center gap-1 md:flex">
-          {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className={
-                "flex min-h-11 items-center px-3 font-mono text-[12px] uppercase tracking-[0.16em] transition-colors hover:text-accent " +
-                (path === n.href ? "text-accent" : "text-text")
-              }
-            >
-              {n.label}
-            </Link>
-          ))}
+        <nav className="ml-4 hidden items-center gap-0.5 lg:flex">
+          {NAV.map((n) => {
+            const c =
+              "flex min-h-11 items-center px-3 font-mono text-[12px] uppercase tracking-[0.16em] transition-colors hover:text-accent " +
+              (path === n.href ? "text-accent" : "text-text");
+            return n.external ? (
+              <a key={n.href} href={n.href} className={c} {...(n.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                {n.label}
+              </a>
+            ) : (
+              <Link key={n.href} href={n.href} className={c}>
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {me ? (
@@ -85,14 +90,14 @@ export function Header() {
             </button>
           )}
           <button
-            className="flex h-11 w-11 items-center justify-center md:hidden"
+            className="flex h-11 w-11 items-center justify-center lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
             aria-expanded={open}
           >
             {open ? <IconClose /> : <IconMenu />}
           </button>
-          <div className="relative hidden md:block">
+          <div className="relative hidden lg:block">
             <details className="group">
               <summary className="flex min-h-11 cursor-pointer list-none items-center px-3 font-mono text-[12px] uppercase tracking-[0.16em] hover:text-accent">
                 Ещё
@@ -114,13 +119,20 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-line md:hidden"
+            className="overflow-hidden border-t border-line lg:hidden"
           >
-            {[...NAV, ...MORE].map((n) => (
-              <Link key={n.href} href={n.href} className="flex min-h-12 items-center border-b border-line px-4 font-unb text-[15px] uppercase">
-                {n.label}
-              </Link>
-            ))}
+            {[...NAV, ...MORE].map((n) => {
+              const c = "flex min-h-12 items-center border-b border-line px-4 font-unb text-[15px] uppercase";
+              return "external" in n && n.external ? (
+                <a key={n.href} href={n.href} className={c} onClick={() => setOpen(false)} {...(n.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+                  {n.label}
+                </a>
+              ) : (
+                <Link key={n.href} href={n.href} className={c}>
+                  {n.label}
+                </Link>
+              );
+            })}
           </motion.nav>
         )}
       </AnimatePresence>

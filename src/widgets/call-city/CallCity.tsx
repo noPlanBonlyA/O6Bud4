@@ -37,11 +37,11 @@ export function CallCity({ compact = false }: { compact?: boolean }) {
   const max = Math.max(1, ...top.map((c) => c.votes));
 
   return (
-    <div className="min-w-0 border border-line bg-surface p-5 sm:p-7" id="call-city">
+    <div className="@container min-w-0 border border-line bg-surface p-5 sm:p-7" id="call-city">
       <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
         <IconPin width={16} height={16} /> Позови в свой город
       </div>
-      <form onSubmit={submit} className="mt-4 flex flex-col gap-2 sm:flex-row">
+      <form onSubmit={submit} className="mt-4 flex flex-col gap-2 @2xl:flex-row">
         <label className="sr-only" htmlFor="cc-city">Город</label>
         <input
           id="cc-city"
@@ -50,14 +50,14 @@ export function CallCity({ compact = false }: { compact?: boolean }) {
           onChange={(e) => setCity(e.target.value)}
           placeholder="Твой город"
           list="cc-cities"
-          className="min-h-12 flex-1 border border-line bg-bg px-4 text-[15px] outline-none placeholder:text-muted focus:border-accent"
+          className="min-h-12 min-w-0 flex-1 border border-line bg-bg px-4 text-[15px] outline-none placeholder:text-muted focus:border-accent"
         />
         <datalist id="cc-cities">
           {["Омск", "Сургут", "Тюмень", "Новосибирск", "Краснодар", "Якутск", "Иркутск", "Владивосток", "Мурманск", "Калининград"].map((c) => (
             <option key={c} value={c} />
           ))}
         </datalist>
-        <Button type="submit" disabled={busy} data-demo="city-submit" className="text-center sm:whitespace-nowrap">
+        <Button type="submit" disabled={busy} data-demo="city-submit" className="w-full text-center @2xl:w-auto @2xl:shrink-0">
           Хочу концерт здесь · +50 к рангу
         </Button>
       </form>

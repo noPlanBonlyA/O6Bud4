@@ -3,6 +3,7 @@ import Image from "@/shared/ui/Pic";
 import { useEffect, useState } from "react";
 import { api } from "@/shared/api/client";
 import { MERCH_FRAMES } from "@/shared/mocks/demos";
+import { SHOP_URL } from "@/shared/config/links";
 import { applyResult, guarded } from "@/entities/session/model";
 import { Container, fmt, Kicker } from "@/shared/ui/kit";
 import { IconCheck } from "@/shared/ui/icons";
@@ -34,7 +35,11 @@ export function FilmStrip() {
         <Kicker>Раздел 03 · плёнка</Kicker>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="font-head text-[clamp(34px,7vw,84px)] leading-[0.92]">Какой кадр на мерч?</h2>
-          <p className="max-w-sm text-[14px] text-muted">Голосуй за кадр — лидер уходит в печать на футболки сезона. Один голос, можно передумать.</p>
+          <p className="max-w-sm text-[14px] text-muted">Голосуй за кадр — лидер уходит в печать на футболки сезона. Один голос, можно передумать.{" "}
+            <a href={SHOP_URL} target="_blank" rel="noopener" className="whitespace-nowrap text-text underline decoration-accent underline-offset-4 hover:text-accent">
+              Готовый мерч — в магазине RNDM
+            </a>
+          </p>
         </div>
       </Container>
 
